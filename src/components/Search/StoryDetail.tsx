@@ -63,7 +63,7 @@ export function StoryDetail({ storycode, onBack, onSelectIssue, onSelectCharacte
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const firstPublication = React.useMemo(() => {
+  const _firstPublication = React.useMemo(() => {
     if (!story?.publications || story.publications.length === 0) return null;
     return story.publications.reduce((earliest: any, pub: any) => {
       if (!earliest || (pub.oldestdate && pub.oldestdate < earliest.oldestdate)) {
@@ -478,7 +478,7 @@ export function StoryDetail({ storycode, onBack, onSelectIssue, onSelectCharacte
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {Object.keys(publicationsByCountry).map((country) => {
-            let pubs = [...publicationsByCountry[country]].sort((a, b) => {
+            let pubs = [...publicationsByCountry[country]].toSorted((a, b) => {
               const dateA = a.oldestdate || "9999-99-99";
               const dateB = b.oldestdate || "9999-99-99";
               return pubSortOrder === "asc" ? dateA.localeCompare(dateB) : dateB.localeCompare(dateA);

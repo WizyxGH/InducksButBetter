@@ -104,7 +104,7 @@ export { imagesAvailable } from "./imageProxy";
 export function cleanComment(comment?: string): string {
   if (!comment) return "";
   // Remove brackets [ ] and leading/trailing quotes " "
-  let cleaned = comment.replace(/[\[\]]/g, "").replace(/^"|"$/g, "").trim();
+  let cleaned = comment.replace(/[[\]]/g, "").replace(/^"|"$/g, "").trim();
   // Remove space before commas
   return cleaned.replace(/\s+,\s*/g, ", ");
 }

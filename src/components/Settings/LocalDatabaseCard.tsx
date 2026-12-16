@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react"
 import { useTranslation } from "react-i18next"
-import { Database, Loader2, Upload, Info, ExternalLink, CloudDownload } from "lucide-react"
+import { Database, Loader2, Upload, Info, CloudDownload } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -35,6 +35,10 @@ function ToastProgress({ msg, percent }: { msg: string; percent: number }) {
   )
 }
 
+function showProgressToast(toastId: string, msg: string, percent: number) {
+  toast.loading(<ToastProgress msg={msg} percent={percent} />, { id: toastId })
+}
+
 export function LocalDatabaseCard() {
   const { t } = useTranslation()
 
@@ -54,10 +58,6 @@ export function LocalDatabaseCard() {
     window.addEventListener("db-local-loaded", handleDbLoaded);
     return () => window.removeEventListener("db-local-loaded", handleDbLoaded);
   }, []);
-
-  const showProgressToast = (toastId: string, msg: string, percent: number) => {
-    toast.loading(<ToastProgress msg={msg} percent={percent} />, { id: toastId })
-  }
 
   const reportProgress = (toastId: string) => (progress: InstallProgress) =>
     showProgressToast(toastId, describeInstallProgress(progress, t), Math.round(progress.percent || 0))

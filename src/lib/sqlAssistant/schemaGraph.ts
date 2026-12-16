@@ -232,14 +232,14 @@ export function selectRelevantTables(question: string, limit = 10): string[] {
   CORE_TABLES.forEach((table) => bump(table, 1));
 
   const ranked = [...scores.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .toSorted((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([table]) => table);
 
   const chosen = new Set(ranked.slice(0, limit));
 
   // Re-add the tables the joins travel through, so no path is left implicit.
-  for (const from of [...chosen]) {
-    for (const to of [...chosen]) {
+  for (const from of chosen) {
+    for (const to of chosen) {
       const path = joinPath(from, to);
       if (!path) continue;
       for (const relation of path) {
@@ -249,5 +249,5 @@ export function selectRelevantTables(question: string, limit = 10): string[] {
     }
   }
 
-  return [...chosen].sort();
+  return [...chosen].toSorted();
 }

@@ -14,7 +14,7 @@ interface SqlCodeBlockProps {
 }
 
 /** SQL code block with syntax display, copy and "use in editor" actions */
-export function SqlCodeBlock({ code, bubbleId, onCopyToEditor }: SqlCodeBlockProps) {
+export function SqlCodeBlock({ code, bubbleId: _bubbleId, onCopyToEditor }: SqlCodeBlockProps) {
   const { t } = useTranslation()
   const [copied, setCopied] = useState(false)
 

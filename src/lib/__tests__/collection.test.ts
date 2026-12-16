@@ -3,7 +3,6 @@ import {
   parseCollection,
   formatCollectionExport,
   isIssueInCollection,
-  normalizeIssuecode,
 } from '../collection'
 
 describe('parseCollection', () => {

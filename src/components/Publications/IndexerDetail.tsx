@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BookOpen, Globe, Loader2, UserCheck } from "lucide-react";
+import { BookOpen, Loader2, UserCheck } from "lucide-react";
 import { executeQuery } from "@/lib/db";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

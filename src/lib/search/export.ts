@@ -78,7 +78,7 @@ export async function exportSearchResultsToCsv(
 export function escapeCsv(str: any): string {
   let s = String(str || "");
   // Prevent Excel formula injection which breaks display
-  if (/^[=\-+\@]/.test(s)) {
+  if (/^[=\-+@]/.test(s)) {
     s = "'" + s;
   }
   s = s.replace(/"/g, '""');

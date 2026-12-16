@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,8 +11,8 @@ import { Autocomplete } from "@/components/Autocomplete";
 import { parseISO, format } from "date-fns";
 import { DateRangePicker } from "@/components/DateRangePicker";
 import { PublicationsSearchFilters } from "@/lib/searchService";
-import { MetaData, COUNTRY_CONTINENTS } from "@/lib/types";
-import { autocompletePublisher, autocompletePerson, autocompletePublicationTitle, autocompleteIndexer } from "@/lib/dataService";
+import { MetaData } from "@/lib/types";
+import { autocompletePublisher, autocompletePublicationTitle, autocompleteIndexer } from "@/lib/dataService";
 
 import { getFlagUrl } from "@/lib/utils";
 import { useSearchDisabled } from "@/hooks/useSearchDisabled";

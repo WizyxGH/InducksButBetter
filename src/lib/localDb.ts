@@ -78,7 +78,7 @@ function createDedicatedChannel(): WorkerChannel {
   const dedicated = new DedicatedDbWorker();
   dedicated.onmessage = handleMessage;
   return {
-    post: (message) => dedicated.postMessage(message),
+    post: (message) => dedicated.postMessage(message, dedicated.location.origin),
     dispose: () => dedicated.terminate(),
     shared: false,
   };
@@ -102,11 +102,11 @@ async function initChannel(): Promise<WorkerChannel> {
     if (isLeader && data.type === 'follower-request') {
       const followerId = data.queryId;
       request(data.payload, (row) => {
-        broadcastChannel!.postMessage({ type: 'leader-row', queryId: followerId, row });
+        broadcastChannel!.postMessage({ type: 'leader-row', queryId: followerId, row }, self.location.origin);
       }).then(response => {
-        broadcastChannel!.postMessage({ type: 'leader-response', queryId: followerId, response });
+        broadcastChannel!.postMessage({ type: 'leader-response', queryId: followerId, response }, self.location.origin);
       }).catch(error => {
-        broadcastChannel!.postMessage({ type: 'leader-error', queryId: followerId, error: error?.message || String(error) });
+        broadcastChannel!.postMessage({ type: 'leader-error', queryId: followerId, error: error?.message || String(error) }, self.location.origin);
       });
     } else if (!isLeader) {
       if (data.type === 'new-leader') {
@@ -141,7 +141,7 @@ async function initChannel(): Promise<WorkerChannel> {
       if (lock) {
         isLeader = true;
         channel = createDedicatedChannel();
-        broadcastChannel!.postMessage({ type: 'new-leader' });
+        broadcastChannel!.postMessage({ type: 'new-leader' }, self.location.origin);
         resolve(channel);
         return new Promise(() => {}); // hold forever
       } else {
@@ -152,7 +152,7 @@ async function initChannel(): Promise<WorkerChannel> {
               type: 'follower-request',
               queryId: message.id,
               payload: message
-            });
+            }, self.location.origin);
           },
           dispose: () => {},
           shared: true
@@ -160,10 +160,10 @@ async function initChannel(): Promise<WorkerChannel> {
         channel = followerChannel;
         resolve(followerChannel);
         
-        navigator.locks.request('inducks-db-leader', async (delayedLock) => {
+        navigator.locks.request('inducks-db-leader', async (_delayedLock) => {
           isLeader = true;
           channel = createDedicatedChannel();
-          broadcastChannel!.postMessage({ type: 'new-leader' });
+          broadcastChannel!.postMessage({ type: 'new-leader' }, self.location.origin);
           
           if (dbLoadPromise) {
             dbLoadPromise = null;
@@ -293,7 +293,7 @@ export async function installDatabase(
     localDbStats = toStats(data.stats, null);
     localDbStats = { ...localDbStats, persistGranted: await grant };
     if (isLeader && broadcastChannel) {
-      broadcastChannel.postMessage({ type: 'leader-loaded', stats: localDbStats });
+      broadcastChannel.postMessage({ type: 'leader-loaded', stats: localDbStats }, broadcastChannel.location.origin);
     }
   } finally {
     onProgressCallback = null;
@@ -308,7 +308,7 @@ export function unloadLocalDb() {
     channel.dispose();
     channel = createDedicatedChannel();
     if (broadcastChannel) {
-      broadcastChannel.postMessage({ type: 'leader-unloaded' });
+      broadcastChannel.postMessage({ type: 'leader-unloaded' }, broadcastChannel.location.origin);
     }
   }
   
@@ -345,7 +345,7 @@ async function openCachedDb(): Promise<boolean> {
         localDbStats = toStats(data.stats, null);
         refreshPersistGrant();
         if (isLeader && broadcastChannel) {
-          broadcastChannel.postMessage({ type: 'leader-loaded', stats: localDbStats });
+          broadcastChannel.postMessage({ type: 'leader-loaded', stats: localDbStats }, broadcastChannel.location.origin);
         }
         return true;
       }

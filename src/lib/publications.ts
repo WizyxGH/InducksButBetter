@@ -123,7 +123,7 @@ export function groupIssuesByYear<T extends PublicationIssue>(
   }
 
   return [...byYear.entries()]
-    .sort(([a], [b]) => {
+    .toSorted(([a], [b]) => {
       // Issues whose date is unknown belong at the end, not under "0000".
       if (a === unknownLabel) return 1;
       if (b === unknownLabel) return -1;

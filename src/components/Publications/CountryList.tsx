@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2, Globe, LibraryBig } from "lucide-react";
+import { Loader2, Globe } from "lucide-react";
 import { executeQuery } from "@/lib/db";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";

@@ -35,6 +35,6 @@ describe("dataService facade", () => {
   });
 
   it("exports nothing unexpected", () => {
-    expect(Object.keys(dataService).sort()).toEqual([...expectedFunctions].sort());
+    expect(Object.keys(dataService).toSorted()).toEqual([...expectedFunctions].toSorted());
   });
 });

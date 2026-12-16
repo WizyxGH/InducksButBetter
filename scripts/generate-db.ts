@@ -118,16 +118,13 @@ async function importIsvFile(db: sqlite3.Database, tableName: string, columns: s
     }
 
     const values = line.split('^');
-    const boundValues = new Array(colCount);
-    for (let i = 0; i < colCount; i++) {
-      boundValues[i] = values[i] !== undefined ? values[i] : null;
-    }
+    const boundValues = Array.from({ length: colCount }, (_, i) => (values[i] !== undefined ? values[i] : null));
 
     batchValues.push(...boundValues);
     count++;
 
     if (count % BATCH_SIZE === 0) {
-      const placeholders = new Array(BATCH_SIZE).fill(`(${columns.map(() => "?").join(",")})`).join(",");
+      const placeholders = Array.from({ length: BATCH_SIZE }, () => `(${columns.map(() => "?").join(",")})`).join(",");
       const insertQuery = `INSERT INTO "${tableName}" VALUES ${placeholders}`;
       
       await new Promise<void>((resolve, reject) => {
@@ -155,7 +152,7 @@ async function importIsvFile(db: sqlite3.Database, tableName: string, columns: s
   // Insert remaining rows
   const remainingCount = count % BATCH_SIZE;
   if (remainingCount > 0 && batchValues.length > 0) {
-    const placeholders = new Array(remainingCount).fill(`(${columns.map(() => "?").join(",")})`).join(",");
+    const placeholders = Array.from({ length: remainingCount }, () => `(${columns.map(() => "?").join(",")})`).join(",");
     const insertQuery = `INSERT INTO "${tableName}" VALUES ${placeholders}`;
     await new Promise<void>((resolve, reject) => {
       db.run(insertQuery, batchValues, (err) => {
@@ -330,7 +327,7 @@ async function main() {
     }
     try {
       await runQuery(db, `CREATE INDEX "idx_inducks_person_numissues" ON "inducks_person"(CAST(numberofindexedissues AS INTEGER));`);
-    } catch (err) {}
+    } catch (_err) {}
     await runQuery(db, "COMMIT;");
 
     // Perform database optimization

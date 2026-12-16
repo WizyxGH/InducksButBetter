@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { Card } from "@/components/ui/card";
+import React from "react";
 import { useMetadata } from "@/hooks/useMetadata";
 import { useSearchFilters } from "@/hooks/useSearchFilters";
 import { useSearchExecution } from "@/hooks/useSearchExecution";
@@ -106,7 +105,7 @@ export function AdvancedSearch({
     navigator.clipboard.writeText(sql).catch(console.error);
   };
 
-  const handleSelectCharacter = (code: string, name: string) => {
+  const handleSelectCharacter = (code: string, _name: string) => {
     navigate(routes.character(code));
   };
 

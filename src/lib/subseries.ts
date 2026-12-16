@@ -65,7 +65,7 @@ export function listSubseriesNames(
 
   return [...byLang.values()]
     .map(({ languagecode, subseriesname }) => ({ languagecode, subseriesname }))
-    .sort((a, b) => a.languagecode.localeCompare(b.languagecode));
+    .toSorted((a, b) => a.languagecode.localeCompare(b.languagecode));
 }
 
 export interface SubseriesListRow {
@@ -117,7 +117,7 @@ export function groupSubseriesByCategory(rows: SubseriesListRow[]): SubseriesCat
   }
 
   return [...byCategory.entries()]
-    .sort(([a], [b]) => {
+    .toSorted(([a], [b]) => {
       if (!a) return 1;
       if (!b) return -1;
       return a.localeCompare(b);
@@ -139,7 +139,7 @@ export function sortSubseriesStories<T extends SubseriesStorySortable>(stories: 
     const d = String(s.firstpublicationdate ?? "").trim();
     return d && !d.startsWith("?") ? d : "9999";
   };
-  return [...stories].sort((a, b) => {
+  return [...stories].toSorted((a, b) => {
     const byDate = dateKey(a).localeCompare(dateKey(b));
     if (byDate !== 0) return byDate;
     return a.storycode.localeCompare(b.storycode);

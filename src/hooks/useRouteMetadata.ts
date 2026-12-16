@@ -23,7 +23,7 @@ export function useRouteMetadata({
   selectedCharactercode,
   selectedCountrycode,
   selectedPublicationcode,
-  selectedPublisherid,
+  selectedPublisherid: _selectedPublisherid,
   selectedSubseriescode,
   selectedUniversecode
 }: RouteMetadataProps) {

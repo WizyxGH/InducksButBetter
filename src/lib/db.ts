@@ -1,4 +1,4 @@
-import { executeLocal, hasLocalDb } from "./localDb"
+import { executeLocal } from "./localDb"
 export { hasLocalDb } from "./localDb"
 
 /**

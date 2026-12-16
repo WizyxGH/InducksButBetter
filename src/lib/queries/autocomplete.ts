@@ -62,7 +62,7 @@ export async function autocompleteIndexer(q: string) {
   return result.rows;
 }
 
-export async function autocompleteStorycode(q: string, lang: string = 'fr') {
+export async function autocompleteStorycode(q: string, _lang: string = 'fr') {
   if (!q || q.trim().length < 2) return [];
   const qUpper = q.trim().toUpperCase();
   const qUpperEnd = qUpper.slice(0, -1) + String.fromCharCode(qUpper.charCodeAt(qUpper.length - 1) + 1);

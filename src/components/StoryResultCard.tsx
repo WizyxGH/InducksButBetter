@@ -78,7 +78,7 @@ export function StoryResultCard({ row, onSelect, onSelectCharacter }: StoryResul
     }
   }, [text]);
 
-  const storyUrl = `https://inducks.org/story.php?c=${row.storycode}`;
+  const _storyUrl = `https://inducks.org/story.php?c=${row.storycode}`;
 
   const thumbData = React.useMemo(() => thumbUrls(row.story_thumb), [row.story_thumb]);
 
@@ -274,10 +274,6 @@ export function StoryResultCard({ row, onSelect, onSelectCharacter }: StoryResul
             {/* Characters section */}
             <div className="flex flex-row flex-wrap gap-2">
               {characters.slice(0, 15).map((c: any, i: number) => {
-                const charImageUrl = c.url
-                  ? `/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/hr.php?normalsize=1&image=https://outducks.org/webusers/${c.url.startsWith('/') ? c.url.substring(1) : c.url}`)}`
-                  : `/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/characterthumb.php?c=${c.code}`)}`;
-
                 return (
                   <EntityBadge
                     key={i}

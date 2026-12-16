@@ -1,16 +1,12 @@
 import { useState, useEffect, lazy, Suspense } from "react"
-import { navigate, getBasePath } from "@/lib/navigation";
-import { cn } from "@/lib/utils"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { getBasePath } from "@/lib/navigation";
+import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { LocalDbUploader } from "@/components/LocalDbUploader"
 import { GoogleAnalytics } from "@/components/GoogleAnalytics"
-import { Loader2 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { useTheme } from "@/hooks/useTheme"
 import { AppHeader } from "@/components/Layout/AppHeader"
 import { NavigationTabs } from "@/components/Layout/NavigationTabs"
-import { Button } from "@/components/ui/button"
 import { Toaster } from "sonner"
 import { useRouteMetadata } from "@/hooks/useRouteMetadata"
 import { incrementHistoryCount, navigateBack } from "@/lib/utils"
@@ -50,8 +46,18 @@ import { parseRoutePath } from "@/lib/routeParser"
 // Reusable loading fallback
 const TabFallback = () => <PageLoadingSkeleton />
 
+function pushHashState(expectedHash: string) {
+  const base = getBasePath();
+  const cleanHash = expectedHash.startsWith('/') ? expectedHash : `/${expectedHash}`;
+  const expectedUrl = `${base}${cleanHash}`;
+  if (window.location.pathname + window.location.search === expectedUrl) {
+    return;
+  }
+  window.history.pushState(null, "", expectedUrl);
+}
+
 function App() {
-  const { i18n, t } = useTranslation();
+  useTranslation();
   useTheme(); // initialise theme from localStorage / system preference
   const [activeTab, setActiveTab] = useState("home");
   const [sqlQuery, setSqlQuery] = useState("SELECT * FROM inducks_story LIMIT 10");
@@ -176,22 +182,6 @@ function App() {
       window.removeEventListener("switch-tab", handleSwitchTab);
     };
   }, []);
-
-  const pushHashState = (expectedHash: string) => {
-    const base = getBasePath();
-    const cleanHash = expectedHash.startsWith('/') ? expectedHash : `/${expectedHash}`;
-    
-    // Compare actual URL (path + hash without query) to avoid duplicate pushState calls
-    const currentCleanHash = window.location.pathname; // It's better to compare pathname since we use path routing now
-    // Actually expectedHash includes query string sometimes. Let's just compare the generated full path.
-    const expectedUrl = `${base}${cleanHash}`;
-    
-    if (window.location.pathname + window.location.search === expectedUrl) {
-      return;
-    }
-    
-    window.history.pushState(null, "", expectedUrl);
-  };
 
   useEffect(() => {
     if (!isInitialized || isRoutingRef.current) return;

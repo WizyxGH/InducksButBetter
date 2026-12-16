@@ -9,7 +9,7 @@ function codeClause(storycode: string) {
 
 const rangeClauses = (sql: string) => (sql.match(/s\.storycode COLLATE NOCASE >= \?/g) || []).length;
 const likeClauses = (sql: string) =>
-  (sql.match(/REPLACE\(s\.storycode, ' '\, ''\) COLLATE NOCASE LIKE \?/g) || []).length;
+  (sql.match(/REPLACE\(s\.storycode, ' ', ''\) COLLATE NOCASE LIKE \?/g) || []).length;
 
 describe('story code search', () => {
   describe('a full code must not widen to its publication', () => {

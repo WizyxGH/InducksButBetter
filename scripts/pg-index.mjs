@@ -282,9 +282,9 @@ if (command === 'index' || command === 'all') {
       }
     }
     const letters = {}
-    for (const letter of [...byLetter.keys()].sort()) {
+    for (const letter of [...byLetter.keys()].toSorted()) {
       const names = byLetter.get(letter)
-      letters[letter] = Object.fromEntries([...names.keys()].sort().map((n) => [n, [...names.get(n)].sort(cmpRange)]))
+      letters[letter] = Object.fromEntries([...names.keys()].toSorted().map((n) => [n, [...names.get(n)].toSorted(cmpRange)]))
     }
     return {
       issuecode: iss.issuecode,
@@ -312,7 +312,7 @@ if (has('json')) {
   console.log(`  complete — every range known   : ${complete.length}`)
   console.log(`  partial  — some unresolved     : ${counts.partial || 0}`)
   console.log('\nhow the complete ones were filled:')
-  for (const [k, v] of Object.entries(methods).sort((a, b) => b[1] - a[1])) console.log(`  ${String(v).padStart(6)}  ${k}`)
+  for (const [k, v] of Object.entries(methods).toSorted((a, b) => b[1] - a[1])) console.log(`  ${String(v).padStart(6)}  ${k}`)
 
   const flagged = report.filter((r) => r.sumMismatch || r.overflow || r.hasPart || r.overlappingPages)
   if (flagged.length) {

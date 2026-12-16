@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LibraryBig, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { executeQuery } from "@/lib/db";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -29,7 +29,7 @@ interface PublisherDetailProps {
 export function PublisherDetail({ publisherid, onBack, onSelectPublication }: PublisherDetailProps) {
   const { t } = useTranslation();
   const [publisherName, setPublisherName] = useState("");
-  const [publisherCountry, setPublisherCountry] = useState(publisherid.includes("/") ? publisherid.split("/")[0] : "");
+  const [publisherCountry, _setPublisherCountry] = useState(publisherid.includes("/") ? publisherid.split("/")[0] : "");
   const [publications, setPublications] = useState<PublicationInfo[]>([]);
   const [loading, setLoading] = useState(true);
   const [filterText, setFilterText] = useState("");
@@ -41,7 +41,7 @@ export function PublisherDetail({ publisherid, onBack, onSelectPublication }: Pu
     publications.forEach(p => {
       if (p.countrycode) countriesSet.add(p.countrycode);
     });
-    return Array.from(countriesSet).sort();
+    return Array.from(countriesSet).toSorted();
   }, [publications]);
 
   useEffect(() => {

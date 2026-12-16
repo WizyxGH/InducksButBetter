@@ -1,13 +1,11 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Search, Download, Code, Check } from "lucide-react";
-import { Tag } from "@/components/ui/tag";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StoryResultCard } from "@/components/StoryResultCard";
 import StoryResultSkeleton from "@/components/StoryResultSkeleton";
-import { SearchFilters } from "@/lib/searchService";
 import { ROWS_PER_PAGE_OPTIONS, resolveRowsPerPage } from "@/lib/search/pagination";
 
 interface SearchResultsProps<TFilters = any> {
@@ -74,7 +72,7 @@ export function SearchResults<TFilters extends { sort?: string; page?: number | 
   ];
 
   const actualSortOptions = sortOptions || defaultSortOptions;
-  const actualRenderCard = renderResultCard || ((row: any, i: number) => <StoryResultCard row={row} onSelect={onSelect} onSelectCharacter={onSelectCharacter} />);
+  const actualRenderCard = renderResultCard || ((row: any, _i: number) => <StoryResultCard row={row} onSelect={onSelect} onSelectCharacter={onSelectCharacter} />);
   const actualRenderSkeleton = renderSkeleton || ((i: number) => <StoryResultSkeleton key={i} />);
   const actualFoundLabel = foundLabel !== undefined ? foundLabel : t("search.results_found", { count: totalCount });
 

@@ -29,6 +29,52 @@ import { useSpeechToText } from "@/hooks/useSpeechToText"
 import { navigate } from "@/lib/navigation";
 import { Link } from "@/components/ui/link";
 
+function getHashForItem(item: UnifiedSearchResult) {
+  const { id, type } = item
+  switch (type) {
+    case "author": return routes.author(id)
+    case "character": return routes.character(id)
+    case "publication": return routes.publication(id)
+    case "issue": return routes.issue(id)
+    case "story": return routes.story(id)
+    default: return "#"
+  }
+}
+
+function getIcon(type: string) {
+  switch (type) {
+    case "author":
+      return <User className="w-4 h-4 text-muted-foreground" />
+    case "character":
+      return <Cat className="w-4 h-4 text-muted-foreground" />
+    case "publication":
+      return <BookOpen className="w-4 h-4 text-muted-foreground" />
+    case "issue":
+      return <LibraryBig className="w-4 h-4 text-muted-foreground" />
+    case "story":
+      return <BookOpen className="w-4 h-4 text-muted-foreground" />
+    default:
+      return <Search className="w-4 h-4 text-muted-foreground" />
+  }
+}
+
+function getBadgeStyle(type: string) {
+  switch (type) {
+    case "author":
+      return "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
+    case "character":
+      return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
+    case "publication":
+      return "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
+    case "issue":
+      return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
+    case "story":
+      return "bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-500/20"
+    default:
+      return "bg-zinc-500/10 text-zinc-600 border-zinc-500/20"
+  }
+}
+
 export function UnifiedSearchBar() {
   const { t, i18n } = useTranslation()
   const [open, setOpen] = React.useState(false)
@@ -39,7 +85,7 @@ export function UnifiedSearchBar() {
   
   // Custom Modal State
   const [modalOpen, setModalOpen] = React.useState(false)
-  const [modalContent, setModalContent] = React.useState({ title: "", desc: "" })
+  const [modalContent, _setModalContent] = React.useState({ title: "", desc: "" })
 
   React.useEffect(() => {
     if (query.trim().length < 2) {
@@ -86,55 +132,9 @@ export function UnifiedSearchBar() {
     }
   }, [transcript, isRecording])
 
-  const getHashForItem = (item: UnifiedSearchResult) => {
-    const { id, type } = item
-    switch (type) {
-      case "author": return routes.author(id)
-      case "character": return routes.character(id)
-      case "publication": return routes.publication(id)
-      case "issue": return routes.issue(id)
-      case "story": return routes.story(id)
-      default: return "#"
-    }
-  }
-
   const handleSelect = (item: UnifiedSearchResult) => {
     navigate(getHashForItem(item))
     setOpen(false)
-  }
-
-  const getIcon = (type: string) => {
-    switch (type) {
-      case "author":
-        return <User className="w-4 h-4 text-muted-foreground" />
-      case "character":
-        return <Cat className="w-4 h-4 text-muted-foreground" />
-      case "publication":
-        return <BookOpen className="w-4 h-4 text-muted-foreground" />
-      case "issue":
-        return <LibraryBig className="w-4 h-4 text-muted-foreground" />
-      case "story":
-        return <BookOpen className="w-4 h-4 text-muted-foreground" />
-      default:
-        return <Search className="w-4 h-4 text-muted-foreground" />
-    }
-  }
-
-  const getBadgeStyle = (type: string) => {
-    switch (type) {
-      case "author":
-        return "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20"
-      case "character":
-        return "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20"
-      case "publication":
-        return "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20"
-      case "issue":
-        return "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20"
-      case "story":
-        return "bg-pink-500/10 text-pink-600 dark:text-pink-400 border-pink-500/20"
-      default:
-        return "bg-zinc-500/10 text-zinc-600 border-zinc-500/20"
-    }
   }
 
   return (

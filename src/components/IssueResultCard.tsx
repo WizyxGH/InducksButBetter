@@ -29,7 +29,7 @@ export function IssueResultCard({ row, onSelect }: IssueResultCardProps) {
     return formatInducksDate(dateStr, i18n.language);
   };
 
-  const issueUrl = `https://inducks.org/issue.php?c=${row.issuecode}`;
+  const _issueUrl = `https://inducks.org/issue.php?c=${row.issuecode}`;
 
   const thumbData = React.useMemo(() => thumbUrls(row.issue_thumb), [row.issue_thumb]);
 

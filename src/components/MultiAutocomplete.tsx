@@ -1,13 +1,12 @@
 import * as React from "react"
-import { Check, ChevronDown, LibraryBig, Loader2, User, X, Search } from "lucide-react"
-import { cn, imagesAvailable } from "@/lib/utils"
+import { Check, ChevronDown, Loader2, User, X, Search } from "lucide-react"
+import { characterPreviewUrl, characterThumb, creatorPhoto } from "@/lib/imageProxy"
 import { Badge } from "@/components/ui/badge"
 import { FilterChip } from "@/components/FilterChip"
 import {
   Command,
   CommandEmpty,
   CommandGroup,
-  CommandInput,
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
@@ -107,15 +106,12 @@ export function MultiAutocomplete({
         >
           <div className="flex flex-wrap gap-1.5 flex-1 text-left min-w-0">
             {selected.slice(0, maxDisplay).map((id) => {
-              const showAvatar = type === "characters" && imagesAvailable();
-              const avatarUrl = showAvatar 
-                ? `/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/characterthumb.php?c=${id}`)}` 
-                : null;
+              const avatarUrl = type === "characters" ? characterThumb(id) : null;
               return (
                 <FilterChip
                   key={id}
                   label={selectedLabels[id] || id}
-                  avatarUrl={showAvatar ? avatarUrl : undefined}
+                  avatarUrl={avatarUrl ?? undefined}
                   onRemove={(e) => handleRemove(id, e)}
                 />
               );
@@ -182,23 +178,11 @@ export function MultiAutocomplete({
                 const id = item.charactercode || item.personcode || item.storycode || item.publisherid;
                 const name = item.charactername || item.fullname || item.storyname || item.publishername || item.storycode;
                 
-                const hasCookie = imagesAvailable();
                 let imageUrl = "";
-                if (hasCookie && item.personcode) {
-                  const formattedCode = item.personcode.replace(/ /g, "_");
-                  imageUrl = `/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/creators/photos/${formattedCode}.jpg`)}`;
-                } else if (hasCookie && item.charactercode) {
-                  if (item.imageUrl) {
-                    const [site, path] = item.imageUrl.split('|');
-                    if (site === 'webusers') {
-                      const cleanPath = path.startsWith('/') ? path.substring(1) : path;
-                      const finalPath = cleanPath.startsWith('webusers/') ? cleanPath : `webusers/${cleanPath}`;
-                      imageUrl = `/api/proxy-image?url=${encodeURIComponent(`https://outducks.org/webusers/${finalPath}`)}`;
-                    }
-                  }
-                  if (!imageUrl) {
-                    imageUrl = `/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/characterthumb.php?c=${item.charactercode}`)}`;
-                  }
+                if (item.personcode) {
+                  imageUrl = creatorPhoto(item.personcode) || "";
+                } else if (item.charactercode) {
+                  imageUrl = characterPreviewUrl(item.charactercode, item.imageUrl) || "";
                 }
 
                 return (
@@ -209,7 +193,7 @@ export function MultiAutocomplete({
                     className="cursor-pointer"
                   >
                     <div className="flex items-center gap-3 w-full">
-                      {hasCookie && imageUrl ? (
+                      {imageUrl ? (
                         <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 bg-surface-2 border border-border-subtle">
                           <img 
                             src={imageUrl} 

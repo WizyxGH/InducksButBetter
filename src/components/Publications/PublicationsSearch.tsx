@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { executeQuery } from "@/lib/db";
 import { handleDbError } from "@/lib/utils";
 import { useMetadata } from "@/hooks/useMetadata";
@@ -11,8 +10,6 @@ import IssueResultSkeleton from "@/components/IssueResultSkeleton";
 import { buildPublicationsSearchQuery, PublicationsSearchFilters } from "@/lib/searchService";
 import { StoryDetail } from "@/components/Search/StoryDetail";
 import { IssueDetail } from "./IssueDetail";
-import { Button } from "@/components/ui/button";
-import { CountryList } from "./CountryList";
 
 const initialFilters: PublicationsSearchFilters = {
   country: "",

@@ -15,12 +15,12 @@ import { MultiAutocomplete } from "@/components/MultiAutocomplete";
 import { SearchableMultiSelect } from "@/components/SearchableMultiSelect";
 import { DateRangePicker } from "@/components/DateRangePicker";
 import { AvatarWithFallback } from "@/components/AvatarWithFallback";
-import { imagesAvailable } from "@/lib/utils";
 import { SearchFilters } from "@/lib/searchService";
 import { MetaData, COUNTRY_CONTINENTS } from "@/lib/types";
 import { AUTHOR_NATIONALITIES, KIND_LABELS } from "@/lib/constants";
 import { autocompleteStorycode, autocompletePublisher, autocompletePerson, autocompleteCharacter } from "@/lib/dataService";
 import { getFlagUrl } from "@/lib/utils";
+import { creatorPhoto } from "@/lib/imageProxy";
 import { useSearchDisabled } from "@/hooks/useSearchDisabled";
 import { ocrHosted } from "@/lib/ocrService";
 
@@ -62,7 +62,7 @@ interface SearchFormProps {
 export function SearchForm({
   filters,
   setFilters,
-  pagesSliderMoved,
+  pagesSliderMoved: _pagesSliderMoved,
   setPagesSliderMoved,
   selectedLabels,
   setSelectedLabels,
@@ -459,7 +459,7 @@ export function SearchForm({
                         <div className="h-10 border border-border-subtle rounded-xl bg-surface-2 flex items-center justify-between pl-2 pr-3">
                           <div className="flex items-center gap-2 min-w-0">
                             <AvatarWithFallback
-                              src={`/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/creators/photos/${pr.code.replace(/ /g, "_")}.jpg`)}`}
+                              src={creatorPhoto(pr.code) || ""}
                               name={selectedLabels[pr.code] || pr.code}
                               sizeClasses="w-6 h-6"
                             />

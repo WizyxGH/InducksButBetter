@@ -50,7 +50,7 @@ export function listUniverseNames(
 
   return [...byLang.entries()]
     .map(([languagecode, universename]) => ({ languagecode, universename }))
-    .sort((a, b) => a.languagecode.localeCompare(b.languagecode));
+    .toSorted((a, b) => a.languagecode.localeCompare(b.languagecode));
 }
 
 export interface UniverseListRow {

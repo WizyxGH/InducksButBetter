@@ -105,7 +105,7 @@ function collectStats() {
     stmtPageCount.finalize();
 
     dbSize = pageSize * pageCount;
-  } catch (e) {}
+  } catch (_e) {}
 
   return {
     size: dbSize || 1100000000,
@@ -367,7 +367,7 @@ const handleMessage = async (e: MessageEvent, port: MessagePort) => {
             await decompressedStream.pipeTo(writable);
           } catch (err) {
             // An aborted write must not leave a half-written temp file behind.
-            try { await root.removeEntry("inducks_temp.sqlite3"); } catch (e) {}
+            try { await root.removeEntry("inducks_temp.sqlite3"); } catch (_e) {}
             throw err;
           }
 
@@ -384,12 +384,12 @@ const handleMessage = async (e: MessageEvent, port: MessagePort) => {
             console.error("Validation error:", err);
           } finally {
             if (tempDb) {
-              try { tempDb.close(); } catch (e) {}
+              try { tempDb.close(); } catch (_e) {}
             }
           }
 
           if (validationError) {
-            try { await root.removeEntry("inducks_temp.sqlite3"); } catch (e) {}
+            try { await root.removeEntry("inducks_temp.sqlite3"); } catch (_e) {}
             throw new Error(`error_validation|${validationError}`);
           }
 
@@ -424,7 +424,7 @@ const handleMessage = async (e: MessageEvent, port: MessagePort) => {
               if (poolUtil.getFileCount() > 0 && poolUtil.getFileNames().includes(DB_FILENAME)) {
                 poolUtil.removeOpfsSAHPoolFile(DB_FILENAME);
               }
-            } catch (e) {}
+            } catch (_e) {}
 
             const decompressedReader = decompressedStream.getReader();
             const chunkReader = async () => {
@@ -436,7 +436,7 @@ const handleMessage = async (e: MessageEvent, port: MessagePort) => {
             try {
               await poolUtil.importDb(DB_FILENAME, chunkReader);
             } catch (err) {
-              try { poolUtil.removeOpfsSAHPoolFile(DB_FILENAME); } catch (e) {}
+              try { poolUtil.removeOpfsSAHPoolFile(DB_FILENAME); } catch (_e) {}
               throw err;
             }
 
@@ -452,7 +452,7 @@ const handleMessage = async (e: MessageEvent, port: MessagePort) => {
 
             if (validationError) {
               closeActiveDb();
-              try { poolUtil.removeOpfsSAHPoolFile(DB_FILENAME); } catch (e) {}
+              try { poolUtil.removeOpfsSAHPoolFile(DB_FILENAME); } catch (_e) {}
               throw new Error(`error_validation|${validationError}`);
             }
 
@@ -598,7 +598,7 @@ const handleMessage = async (e: MessageEvent, port: MessagePort) => {
             await root.getFileHandle("inducks.sqlite3", { create: false });
             found = true;
             db = new s3.oo1.DB("/inducks.sqlite3", "c", "opfs");
-          } catch (e) {}
+          } catch (_e) {}
         }
 
         if (!found) {
@@ -629,13 +629,13 @@ const handleMessage = async (e: MessageEvent, port: MessagePort) => {
         const type = await getStorageType(s3);
         if (type === "sah") {
            if (poolUtil) {
-              try { poolUtil.removeOpfsSAHPoolFile(DB_FILENAME); } catch (e) {}
+              try { poolUtil.removeOpfsSAHPoolFile(DB_FILENAME); } catch (_e) {}
            }
         } else if (type === "opfs") {
            try {
              const root = await navigator.storage.getDirectory();
              await root.removeEntry("inducks.sqlite3");
-           } catch (e) {}
+           } catch (_e) {}
         }
         port.postMessage({ id, type: "success" });
         break;

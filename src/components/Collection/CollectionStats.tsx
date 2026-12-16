@@ -124,7 +124,7 @@ export function CollectionStats({ onSelectPublication, onSelectIssue }: Collecti
         map.set(s.countrycode, s.countryname || s.countrycode);
       }
     });
-    return Array.from(map.entries()).sort((a, b) => a[1].localeCompare(b[1]));
+    return Array.from(map.entries()).toSorted((a, b) => a[1].localeCompare(b[1]));
   }, [stats]);
 
   // Filtered and sorted stats
@@ -143,7 +143,7 @@ export function CollectionStats({ onSelectPublication, onSelectIssue }: Collecti
         }
         return true;
       })
-      .sort((a, b) => {
+      .toSorted((a, b) => {
         let diff = 0;
         switch (sortField) {
           case "title":

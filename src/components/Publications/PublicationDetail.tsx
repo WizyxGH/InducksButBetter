@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { LibraryBig, FileText, Globe, BookOpen, ImageOff, BookmarkCheck } from "lucide-react";
+import { LibraryBig, FileText, BookOpen, ImageOff, BookmarkCheck } from "lucide-react";
 import { executeQuery } from "@/lib/db";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn, getFlagUrl, cleanPublisherName } from "@/lib/utils";

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { ArrowLeft, BookOpen, Calendar, DollarSign, Ruler, Layers, Link as LinkIcon, Loader2, ChevronDown, ChevronUp, UserCheck, TrendingUp, Bookmark, BookmarkCheck } from "lucide-react"
+import { ArrowLeft, BookOpen, Calendar, DollarSign, Ruler, Layers, Link as LinkIcon, ChevronDown, ChevronUp, UserCheck, TrendingUp, Bookmark, BookmarkCheck } from "lucide-react"
 import { getIssueDetail } from "@/lib/dataService"
 import { Button } from "@/components/ui/button"
 import { PageLoadingSkeleton } from "@/components/PageLoadingSkeleton"

@@ -1,7 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { Tag } from "@/components/ui/tag";
-import { cn } from "@/lib/utils";
 
 interface KindBadgeProps {
   kind: string;

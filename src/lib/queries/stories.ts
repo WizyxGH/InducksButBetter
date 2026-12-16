@@ -1,6 +1,6 @@
 import { executeQuery } from "../db";
 import { pickReferenceVersion } from "../storyVersion";
-import { storyThumbByVersionSql, coverThumbSql } from "../search/thumbnailSql";
+import { coverThumbSql } from "../search/thumbnailSql";
 
 export async function getStoryDetail(storycode: string, lang: string = "fr") {
   // 1. Core story info

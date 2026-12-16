@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils"
 
 /** Three bouncing dots typing indicator for the AI assistant */
 export function TypingIndicator() {

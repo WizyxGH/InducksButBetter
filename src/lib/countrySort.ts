@@ -43,7 +43,7 @@ export interface CountrySortable {
  * Ties (and countries with no count) fall back to the alphabetical order.
  */
 export function sortCountries<T extends CountrySortable>(countries: T[], mode: string): T[] {
-  const sorted = [...countries].sort((a, b) => a.countryname.localeCompare(b.countryname));
+  const sorted = [...countries].toSorted((a, b) => a.countryname.localeCompare(b.countryname));
   if (!isMostIssuesSort(mode)) return sorted;
-  return sorted.sort((a, b) => (b.maxIssueCount ?? 0) - (a.maxIssueCount ?? 0));
+  return sorted.toSorted((a, b) => (b.maxIssueCount ?? 0) - (a.maxIssueCount ?? 0));
 }

@@ -313,7 +313,7 @@ export function SqlEditor({ query, setQuery }: SqlEditorProps) {
 
   const sortedResults = useMemo(() => {
     if (!sortConfig.direction || !sortConfig.key) return results
-    return [...results].sort((a, b) => {
+    return [...results].toSorted((a, b) => {
       const aVal = a[sortConfig.key]
       const bVal = b[sortConfig.key]
       const aNum = Number(aVal)

@@ -1,16 +1,13 @@
 import * as React from "react"
-import { Check, ChevronDown, LibraryBig, Loader2, User, X, BookOpen, Search } from "lucide-react"
+import { ChevronDown, LibraryBig, Loader2, User, X, BookOpen, Search } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { AvatarWithFallback } from "./AvatarWithFallback"
-import { cn, imagesAvailable } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { characterPreviewUrl, creatorPhoto, storyThumbProxyUrl } from "@/lib/imageProxy"
 import { Input } from "@/components/ui/input"
 import { handleDbError } from "@/lib/utils"
 import {
   Command,
-  CommandEmpty,
   CommandGroup,
-  CommandInput,
   CommandItem,
   CommandList,
 } from "@/components/ui/command"
@@ -34,7 +31,7 @@ interface AutocompleteProps {
   value?: string
 }
 
-export function Autocomplete({ placeholder, emptyMessage, fetchOptions, onSelect, onClear, showClear = true, hideIcon = false, hideSearchIcon = false, onInputChange, type, value }: AutocompleteProps) {
+export function Autocomplete({ placeholder, emptyMessage: _emptyMessage, fetchOptions, onSelect, onClear, showClear = true, hideIcon = false, hideSearchIcon = false, onInputChange, type, value }: AutocompleteProps) {
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
   const [items, setItems] = React.useState<any[]>([])
@@ -176,39 +173,12 @@ export function Autocomplete({ placeholder, emptyMessage, fetchOptions, onSelect
                     name = id;
                   }
                   
-                  const hasCookie = imagesAvailable();
-                  
-                  if (hasCookie) {
-                    if (item.personcode) {
-                      const formattedCode = item.personcode.replace(/ /g, "_");
-                      imageUrl = `/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/creators/photos/${formattedCode}.jpg`)}`;
-                    }
-                    else if (item.charactercode) {
-                      const rawImageUrl = item.imageUrl || item.imageurl;
-                      if (rawImageUrl) {
-                        const [site, path] = rawImageUrl.split('|');
-                        if (site === 'webusers') {
-                          const cleanPath = path.startsWith('/') ? path.substring(1) : path;
-                          const finalPath = cleanPath.startsWith('webusers/') ? cleanPath : `webusers/${cleanPath}`;
-                          imageUrl = `/api/proxy-image?url=${encodeURIComponent(`https://outducks.org/webusers/${finalPath}`)}`;
-                        }
-                      }
-                      if (!imageUrl) {
-                        imageUrl = `/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/characterthumb.php?c=${item.charactercode}`)}`;
-                      }
-                    } else if (item.storycode && item.story_thumb) {
-                      const parts = item.story_thumb.split('|');
-                      const url = parts.length > 1 ? parts[1] : parts[0];
-                      let baseUrl = url;
-                      if (!url.startsWith('http')) {
-                        if (parts[0] === 'webusers' && !url.startsWith('webusers/')) {
-                          baseUrl = `https://outducks.org/webusers/webusers/${url}`;
-                        } else {
-                          baseUrl = `https://outducks.org/${url.startsWith('/') ? url.substring(1) : url}`;
-                        }
-                      }
-                      imageUrl = `/api/proxy-image?url=${encodeURIComponent(`https://inducks.org/hr.php?normalsize=1&image=${baseUrl}`)}`;
-                    }
+                  if (item.personcode) {
+                    imageUrl = creatorPhoto(item.personcode) || "";
+                  } else if (item.charactercode) {
+                    imageUrl = characterPreviewUrl(item.charactercode, item.imageUrl || item.imageurl) || "";
+                  } else if (item.storycode && item.story_thumb) {
+                    imageUrl = storyThumbProxyUrl(item.story_thumb) || "";
                   }
 
                   return (

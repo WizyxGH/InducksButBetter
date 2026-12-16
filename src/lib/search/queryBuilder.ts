@@ -121,7 +121,7 @@ export function getStorycodeCandidates(code: string): StorycodeCandidate[] {
   const out: StorycodeCandidate[] = [];
 
   for (const c of candidates) {
-    const packed = c.replace(/\s+/g, '').toLowerCase().replace(/[^a-z0-9\-]/g, '');
+    const packed = c.replace(/\s+/g, '').toLowerCase().replace(/[^a-z0-9-]/g, '');
     if (!seen.has(packed)) {
       seen.set(packed, c);
     } else {
@@ -522,7 +522,7 @@ export function buildAdvancedSearchQuery(filters: SearchFilters): SearchQueryRes
       } else {
         where.push("1 = 0");
       }
-    } catch (e) {
+    } catch (_e) {
       where.push("1 = 0");
     }
   }

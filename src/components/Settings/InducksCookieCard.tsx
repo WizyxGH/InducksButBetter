@@ -36,7 +36,7 @@ export function InducksCookieCard() {
       } else {
         toast.warning(t("settings.cookie_saved_no_proxy"))
       }
-    } catch (e) {
+    } catch (_e) {
       toast.error(t("settings.cookie_save_error"))
     } finally {
       setIsSavingCookie(false)

@@ -94,7 +94,7 @@ describe('translation bundles', () => {
   });
 
   it('uses the same interpolation placeholders across locales', () => {
-    const placeholders = (s: string) => (s.match(/\{\{\s*([\w]+)/g) || []).map((p) => p.replace(/\{\{\s*/, '')).sort();
+    const placeholders = (s: string) => (s.match(/\{\{\s*([\w]+)/g) || []).map((p) => p.replace(/\{\{\s*/, '')).toSorted();
 
     const mismatches: string[] = [];
     for (const [key, reference] of Object.entries(bundles[REFERENCE])) {
@@ -117,7 +117,7 @@ describe('keys used by the code', () => {
   });
 
   it('resolves every literal key against the reference locale', () => {
-    const missing = usedKeys.filter((k) => !resolves(bundles[REFERENCE], k)).sort();
+    const missing = usedKeys.filter((k) => !resolves(bundles[REFERENCE], k)).toSorted();
     expect(missing).toEqual([]);
   });
 

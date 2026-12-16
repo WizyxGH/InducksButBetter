@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ExternalLink, Calendar, MapPin, Award, BookOpen, Users, User, Cat, Globe, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
+import { ExternalLink, Calendar, MapPin, Award, BookOpen, Users, Cat, Globe, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
 import { executeQuery } from "@/lib/db";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";

@@ -70,3 +70,33 @@ export async function sendCookieToProxy(cookie: string): Promise<boolean> {
 
 export const creatorPhoto = (code: string): string | null =>
   proxiedImage(`https://inducks.org/creators/photos/${code.replace(/ /g, "_")}.jpg`);
+
+/** Preview image for a character (prefers `webusers|<path>` when present, else `characterthumb.php`). */
+export function characterPreviewUrl(code: string, rawImageUrl?: string | null): string | null {
+  if (!imagesAvailable()) return null;
+  if (rawImageUrl) {
+    const [site, rawPath] = rawImageUrl.split("|");
+    if (site === "webusers" && rawPath) {
+      const cleanPath = rawPath.startsWith("/") ? rawPath.substring(1) : rawPath;
+      const finalPath = cleanPath.startsWith("webusers/") ? cleanPath : `webusers/${cleanPath}`;
+      return proxiedImage(`https://outducks.org/webusers/${finalPath}`);
+    }
+  }
+  return characterThumb(code);
+}
+
+/** Preview image for a story thumbnail (`site|url` or plain relative/absolute URL). */
+export function storyThumbProxyUrl(storyThumb: string): string | null {
+  if (!imagesAvailable() || !storyThumb) return null;
+  const parts = storyThumb.split("|");
+  const url = parts.length > 1 ? parts[1] : parts[0];
+  let baseUrl = url;
+  if (!url.startsWith("http")) {
+    if (parts[0] === "webusers" && !url.startsWith("webusers/")) {
+      baseUrl = `https://outducks.org/webusers/webusers/${url}`;
+    } else {
+      baseUrl = `https://outducks.org/${url.startsWith("/") ? url.substring(1) : url}`;
+    }
+  }
+  return hrImage(baseUrl);
+}
