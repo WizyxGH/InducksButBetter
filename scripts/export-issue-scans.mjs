@@ -38,9 +38,12 @@ try {
       SUM(CAST(sv.entirepages AS INTEGER)) AS total_pages,
       SUM(CASE WHEN s.entrycode IS NULL THEN CAST(sv.entirepages AS INTEGER) ELSE 0 END) AS pages_missing,
       COUNT(s.entrycode) AS scanned_entries,
-      COUNT(*) AS entry_count
+      COUNT(*) AS entry_count,
+      MAX(CASE WHEN COALESCE(e.position, '') GLOB 'p[0-9]*' THEN 1 ELSE 0 END) AS is_paged,
+      MAX(COALESCE(CAST(i.pages AS INTEGER), 0)) AS issue_pages
     FROM inducks_entry e
     JOIN inducks_storyversion sv ON sv.storyversioncode = e.storyversioncode
+    LEFT JOIN inducks_issue i ON i.issuecode = e.issuecode
     LEFT JOIN scanned_entries s ON s.entrycode = e.entrycode
     WHERE CAST(sv.entirepages AS INTEGER) >= 1
     GROUP BY e.issuecode
@@ -48,7 +51,7 @@ try {
     ORDER BY e.issuecode
   `).all()
   db.close()
-  const text = rows.map((r) => `${collapse(r.issuecode)}\t${r.pages_online}/${r.total_pages}/${r.pages_missing}/${r.scanned_entries}/${r.entry_count}`).join('\n') + '\n'
+  const text = rows.map((r) => `${collapse(r.issuecode)}\t${r.pages_online}/${r.total_pages}/${r.pages_missing}/${r.scanned_entries}/${r.entry_count}/${r.is_paged}/${r.issue_pages}`).join('\n') + '\n'
   fs.mkdirSync(path.dirname(OUT), { recursive: true })
   fs.writeFileSync(OUT, zlib.gzipSync(Buffer.from(text, 'utf8'), { level: 9 }))
   console.log(`${rows.length} issues with missing scans -> ${path.relative(process.cwd(), OUT)} (${(fs.statSync(OUT).size / 1024).toFixed(0)} KB gz, ${(text.length / 1024).toFixed(0)} KB text)`)
